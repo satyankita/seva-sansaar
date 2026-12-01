@@ -52,6 +52,8 @@ export interface Review {
 
 // ——— Booking —————————————————————————————————————————
 export type BookingStatus = "pending" | "confirmed" | "cancelled" | "completed";
+export type BookingPaymentMethod = "CASH" | "UPI";
+export type BookingPaymentStatus = "PENDING" | "PAY_LATER" | "PAID";
 
 export interface Booking {
   id?: string;
@@ -64,6 +66,8 @@ export interface Booking {
   date: string; // YYYY-MM-DD
   timeSlot: string; // e.g. "10:00 AM"
   status: BookingStatus;
+  paymentMethod?: BookingPaymentMethod;
+  paymentStatus?: BookingPaymentStatus;
   notes?: string;
   address?: string;
   landmark?: string;
@@ -75,6 +79,12 @@ export interface Booking {
   guestBooking?: boolean;
   /** Estimated revenue for admin stats (optional) */
   estimatedAmount?: number;
+  /** Compatibility fields consumed by the owner booking dashboard. */
+  customerName?: string;
+  customerPhone?: string;
+  serviceAddress?: string;
+  serviceLabel?: string;
+  scheduledAt?: string;
 }
 
 // ——— Owner availability (C4) ————————————————————————————
